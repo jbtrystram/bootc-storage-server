@@ -1,0 +1,13 @@
+[Unit]
+Description=Reload nfs-server once the safe pool is mounted
+# Ordered after the mount itself, and after nfs-server in case it is
+# starting in parallel at boot, so the reload never races its start.
+# No [Install]: pulled in by var-mnt-pools-safe.mount via Wants=, and
+# with no RemainAfterExit it re-runs on every (re)mount.
+After=var-mnt-pools-safe.mount nfs-server.service
+
+[Service]
+Type=oneshot
+# re-read exports against the now-mounted pool
+ExecStart=/usr/bin/systemctl restart nfs-server.service
+

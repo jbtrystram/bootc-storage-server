@@ -1,0 +1,19 @@
+[Unit]
+Description=MergerFS safe pool mount (parity-protected data only)
+# TODO: add more disks here once they get their own parity coverage
+# (extra branches go into What=, colon-separated)
+RequiresMountsFor=/var/mnt/disks/8tb/safe
+# The mounts must be ready before nfs.server.
+Before=nfs-server.service nfs-mountd.service
+Before=nfs-server.service nfs-mountd.service
+# once the pool is mounted, re-export it via nfs-server
+Wants=nfs-reload.service
+
+[Mount]
+What=/var/mnt/disks/8tb/safe
+Where=/var/mnt/pools/safe
+Type=mergerfs
+Options=config=/etc/mergerfs/safe.ini
+
+[Install]
+WantedBy=multi-user.target

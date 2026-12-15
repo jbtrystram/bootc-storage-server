@@ -1,0 +1,18 @@
+[Unit]
+Description=MergerFS tank pool mount (all disks)
+# TODO: add 4tb-1 and 4tb-2 here once they are mounted
+RequiresMountsFor=/var/mnt/disks/8tb/tank /var/mnt/disks/16tb/tank
+Before=nfs-server.service nfs-mountd.service
+# once the pool is mounted, re-export it via nfs-server
+Wants=nfs-reload.service
+
+
+[Mount]
+What=/var/mnt/disks/8tb/tank:/var/mnt/disks/16tb/tank
+Where=/var/mnt/pools/tank
+Type=mergerfs
+Options=config=/etc/mergerfs/tank.ini
+
+[Install]
+WantedBy=multi-user.target
+
