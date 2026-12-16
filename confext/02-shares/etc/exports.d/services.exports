@@ -1,0 +1,9 @@
+# exports for the internal services host
+# Transmission
+/var/mnt/disks/flash/torrent-incomplete/ 192.168.100.10(rw,no_root_squash,anonuid=4001,anongid=4001) 192.168.250.0/24(rw,no_root_squash,anonuid=4001,anongid=4001)
+/var/mnt/pools/tank/torrent              192.168.100.10(rw,no_root_squash,anonuid=4001,anongid=4001,fsid=4001) 192.168.250.0/24(rw,no_root_squash,anonuid=4001,anongid=4001,fsid=4001)
+# Vikunja
+/var/mnt/pools/safe/vikunja/ 192.168.100.10(rw,no_root_squash,anonuid=4002,anongid=4002,fsid=4002) 192.168.250.0/24(rw,no_root_squash,anonuid=4002,anongid=4002,fsid=4002)
+# Syncthings
+/var/mnt/pools/safe/syncthing/ 192.168.100.10(rw,no_root_squash,anonuid=4003,anongid=4003,fsid=4003) 192.168.250.0/24(rw,no_root_squash,anonuid=4003,anongid=4003,fsid=4003)
+
